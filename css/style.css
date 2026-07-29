@@ -1,0 +1,378 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+body{
+    background:linear-gradient(45deg,#e0ccb1,#d99946);
+    position: relative;
+
+}
+a{
+    text-decoration: none;
+    color: black;
+}
+header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 20px;
+    padding-right:20px ;
+    height: 50px;
+    background:linear-gradient(to right,#daac718b,#d999469b);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.224);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    backdrop-filter: blur(4px);
+    z-index: 10;
+}
+header .logo{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+header .logo .delete{
+
+    border: none;
+    padding: 5px 10px ;
+    border-radius: 5px;
+    background-color: rgb(86, 27, 27);
+    color: white;
+    font-family: sans-serif;
+    font-weight: bold;
+    transition: .25s;
+    opacity: 0;
+}
+header .logo .delete:hover{
+    translate: 0 -5px;
+    box-shadow: 0 5px 4px rgba(0, 0, 0, 0.218) ;
+}
+header .logo h1{
+
+    font-weight: bold;
+    font-family: sans-serif;
+    cursor: pointer;
+
+
+}
+header nav {
+    display: flex;
+    gap: 20px;
+}
+header nav button{
+
+    padding: 5px 15px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .25s;
+
+    
+
+}
+header nav a button:hover{
+    
+    translate: 0 -5px;
+}
+header nav a:first-child button:hover{
+    background-color: white;
+    color: black;
+}
+header nav a:last-child button:hover{
+    background-color: #675f5490;
+    color: white;
+}
+header nav a:first-child button{
+    background-color: #675f5490;
+    color: white;
+}
+
+
+header nav button.move{
+    animation: move 2s  ease 1;
+    
+}
+
+@keyframes move{
+    0%{
+        box-shadow: 0 0 0  black;
+    }
+    50%,51%,52%,53%,54%,55%{
+        box-shadow: 0 5px 10px black;
+    }
+
+    60%{
+        rotate: 20deg;
+        box-shadow: 0 5px 10px black;
+    }
+    65%{
+        rotate: -20deg;
+        box-shadow: 0 5px 10px black;
+    }
+    70%{
+        rotate: 20deg;
+        box-shadow: 0 5px 10px black;
+    }
+   80%{
+        rotate: 0;
+        box-shadow: 0 0 0  black;
+    }
+    90%,91%,92%,93%,94%,95%{
+        rotate: 0;
+        box-shadow: 0 0 0  black;
+    }
+    100%{
+        rotate: 0;
+        box-shadow: 0 0 0  black;
+    }
+    
+
+}
+
+
+
+.products {
+    margin-top:70px;
+    margin-bottom:70px;
+    
+    padding: 20px;
+    display: grid;
+   grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+   gap: 30px;
+}
+.products .product{
+    background: linear-gradient(20deg,#d99946,rgba(255, 255, 255, 0.475));
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.204);
+    cursor: pointer;
+    transition: .5s;
+
+}
+.products .product:hover{
+
+    translate: 0 -5px;
+}
+.products .product:hover  img{
+
+    scale: calc(1.05);
+    filter: drop-shadow(0 5px 4px black);
+
+}
+.products .product .img{
+    width: 100%;
+    height: 300px;
+    margin-bottom: 20px;
+    border-bottom: solid #675f54 3px;
+    padding-bottom:30px ;
+    
+
+}
+.products .product .img img{
+
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    transition: .25s;
+
+} 
+
+.products .product .title{
+    font-size: 20px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    font-family: sans-serif;
+}
+.products .product .info{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    color: rgb(49, 37, 37);
+    font-weight: bold;
+}
+.products .product .info span:nth-child(2){
+    color: white;
+    text-shadow: 0 0 5px black;
+}
+.products .product .opation{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+.products .product .opation .add{
+
+    padding: 5px 15px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    background:linear-gradient(20deg,brown,transparent,orange);
+    
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.256);
+    cursor: pointer;
+    transition: .25s;
+}
+.products .product .opation .add:hover{
+    box-shadow:0 5px 5px  rgba(0, 0, 0, 0.311) ;
+    translate:  0 -5px;
+}
+.products .product .opation svg{
+    width: 30px ; 
+    color: #d99946;
+    filter: drop-shadow(0 0 1px black);
+}
+
+
+/* Log In */
+
+
+.form{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 70px;
+    flex-direction: column;
+    gap: 30px;
+}
+.form h2{
+    font-weight: bold;
+    font-family: sans-serif;
+    position: absolute;
+    top: 15px;
+    font-size: 18px;
+}
+.form form{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items:center;
+    gap: 20px;
+    width: 300px;
+    height: 300px;
+   background:white;
+    padding: 20px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.204);
+    border-radius: 5px;
+    position: relative;
+}
+.form form input{
+
+    border: none;
+    outline: none;
+    padding: 10px;
+    border-radius: 5px;
+    width: 100%;
+   border: solid rgba(0, 0, 0, 0.23) 1px;
+    position: relative;
+    font-size: 18px;
+}
+.form form input[type="submit"]
+{
+    background-color: rgba(0, 0, 0, 0.786);
+    color: white;
+    font-weight: bold;
+    position: absolute;
+    bottom: 10px;
+    width: 80%;
+    cursor: pointer;
+    transition: .25s;
+}
+.form form input[type="submit"]:hover{
+    translate: 0 -5px;
+}
+.form form input::placeholder{
+    
+    color: black;
+
+}
+.view{
+    position: absolute;
+    top: 195px;
+    left: 240px;
+    cursor: pointer;
+}
+.view svg{
+    width: 30px;
+}
+.view.log{
+    top: 165px;
+}
+.user{
+    display: none;
+    align-items: center;
+    gap: 10px;
+}
+.user span,button{
+    cursor: pointer;
+}
+.user-name{
+
+    font-size: 20px;
+    font-weight: bold;
+    font-family: sans-serif;
+    color: white;
+    text-shadow: 0 0 3px black;
+}
+ .fav{
+    color: red;
+    filter: drop-shadow(0 0 2px black);
+    width: 30px;
+}
+
+.user button:hover{
+    background: #675f54;
+    color: white;
+}
+
+.favorates,.cart{
+    position: fixed;
+    width: 300px;
+   overflow-y: scroll;
+   overflow-x:hidden ;
+    top:10px;
+    left: 50%;
+    translate: -50% 0;
+    background-color: white;
+    border-radius: 5px;
+    padding: 10px;
+   display: flex ;
+   flex-direction: column;
+   gap: 10px;
+   opacity: 0;
+   transition: .25s;
+   pointer-events: none;
+   z-index: 15;
+}
+.favorate,.pro{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    padding-left: 15px;
+    padding-right: 15px;
+    background-color: #675f5475;
+    border-radius: 5px;
+    position: relative;
+
+}
+.des-fav,.des-cart{
+    color:black;
+    font-size: 20px;
+    font-family: sans-serif;
+}
+.img-fav,.img-cart{
+    width: 50px;
+}
+.exit{
+    width: 20px;
+    color: black;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    translate: 0 -50%;
+}
